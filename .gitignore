@@ -1,0 +1,7 @@
+backup-*.json
+migrate.html
+.firebaserc
+firebase.json
+database.rules.json
+node_modules/
+.claude/

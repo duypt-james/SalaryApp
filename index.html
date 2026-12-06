@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Salary">
     <meta name="description" content="Ứng dụng thống kê và tính công lương">
+    <script>(function(){try{var p=localStorage.getItem("jeams_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";}catch(e){}})();</script>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -23,6 +24,8 @@
             --warning: #d97706; --warning-bg: #fffbeb;
             --danger: #dc2626; --danger-bg: #fef2f2;
             --bg: #f1f5f9; --card: #ffffff;
+            --surface2: #f8fafc; --surface3: #f1f5f9;
+            --sat: #fefce8; --sun: #fef9c3; --hol: #fef2f2;
             --text: #1e293b; --text2: #64748b; --text3: #94a3b8;
             --border: #e2e8f0; --radius: 14px;
             --safe-top: env(safe-area-inset-top, 0px);
@@ -102,17 +105,17 @@
         table { border-collapse: collapse; width: 100%; }
         td {
             padding: 2px 0; text-align: center; font-size: 10px;
-            border-bottom: 1px solid #f8fafc; min-width: 30px; height: 36px;
+            border-bottom: 1px solid var(--surface2); min-width: 30px; height: 36px;
         }
         .row-label {
-            font-weight: 700; background: #f8fafc; position: sticky; left: 0; z-index: 5;
+            font-weight: 700; background: var(--surface2); position: sticky; left: 0; z-index: 5;
             text-align: left; padding-left: 8px; min-width: 46px; width: 46px;
             border-right: 2px solid var(--border); font-size: 9px; color: var(--text2);
         }
-        .head-date { background: #f1f5f9; font-weight: 800; color: var(--primary); font-size: 11px; }
-        .t7 { background-color: #fefce8; }
-        .cn { background-color: #fef9c3; }
-        .holiday { background-color: #fef2f2; color: var(--danger); font-weight: 700; }
+        .head-date { background: var(--surface3); font-weight: 800; color: var(--primary); font-size: 11px; }
+        .t7 { background-color: var(--sat); }
+        .cn { background-color: var(--sun); }
+        .holiday { background-color: var(--hol); color: var(--danger); font-weight: 700; }
         .ot-in {
             width: 100%; height: 32px; border: 1px solid transparent; text-align: center; font-weight: 700;
             background: transparent; outline: none; font-size: 14px; color: var(--primary);
@@ -143,7 +146,7 @@
             font-size: 10px; font-weight: 700; color: var(--text3);
             text-transform: uppercase; margin-bottom: 8px;
         }
-        .stat-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; border-bottom: 1px solid #f8fafc; }
+        .stat-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; border-bottom: 1px solid var(--surface2); }
         .stat-row:last-child { border-bottom: none; }
         .stat-row .label { color: var(--text2); }
         .stat-row .val { font-weight: 700; }
@@ -155,13 +158,13 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         }
         .tax-card-header {
-            padding: 12px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
+            padding: 12px 14px; background: var(--surface2); border-bottom: 1px solid var(--border);
             font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase;
         }
         .tax-card-body { padding: 0 14px; }
         .tax-row {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 0; font-size: 12px; border-bottom: 1px solid #f8fafc;
+            padding: 10px 0; font-size: 12px; border-bottom: 1px solid var(--surface2);
         }
         .tax-row:last-child { border-bottom: none; }
         .tax-row .label { color: var(--text2); }
@@ -178,7 +181,7 @@
         .tax-bracket { padding: 0 14px; }
         .tax-bracket table { width: 100%; border-collapse: collapse; font-size: 11px; }
         .tax-bracket th { padding: 8px 0; text-align: left; color: var(--text3); font-weight: 600; border-bottom: 1px solid var(--border); }
-        .tax-bracket td { padding: 8px 0; border-bottom: 1px solid #f8fafc; }
+        .tax-bracket td { padding: 8px 0; border-bottom: 1px solid var(--surface2); }
         .tax-bracket .total-row { background: var(--danger-bg); font-weight: 800; color: var(--danger); }
         .tax-bracket .total-row td { padding: 10px 0; }
 
@@ -195,7 +198,7 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         }
         .settings-header {
-            padding: 12px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
+            padding: 12px 14px; background: var(--surface2); border-bottom: 1px solid var(--border);
             font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase;
             cursor: pointer; display: flex; justify-content: space-between; align-items: center;
         }
@@ -203,21 +206,21 @@
         .settings-header.open .arrow { transform: rotate(180deg); }
         .settings-body { padding: 14px; display: none; }
         .settings-body.show { display: block; }
-        .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f8fafc; }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--surface2); }
         .setting-row:last-child { border-bottom: none; }
         .setting-label { font-size: 13px; color: var(--text2); }
         .setting-input {
             width: 120px; text-align: right; border: 1px solid var(--border); border-radius: 8px;
             padding: 8px 10px; font-size: 14px; font-weight: 600; outline: none;
-            background: #f8fafc;
+            background: var(--surface2);
         }
-        .setting-input:focus { border-color: var(--primary); background: white; }
+        .setting-input:focus { border-color: var(--primary); background: var(--card); }
         .setting-select {
             border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
-            font-size: 13px; font-weight: 600; outline: none; background: #f8fafc;
+            font-size: 13px; font-weight: 600; outline: none; background: var(--surface2);
         }
         .setting-select:focus { border-color: var(--primary); }
-        .bonus-group { margin-top: 8px; padding: 10px; background: #f8fafc; border-radius: 10px; }
+        .bonus-group { margin-top: 8px; padding: 10px; background: var(--surface2); border-radius: 10px; }
         .bonus-group-title { font-size: 11px; font-weight: 700; color: var(--text3); margin-bottom: 8px; text-transform: uppercase; }
         .bonus-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         .bonus-row:last-child { margin-bottom: 0; }
@@ -237,12 +240,12 @@
         .setting-hint { font-size: 11px; color: var(--text3); line-height: 1.5; padding: 6px 0; }
         .hols-input {
             width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
-            font-size: 13px; font-family: inherit; background: white; outline: none; resize: vertical;
+            font-size: 13px; font-family: inherit; background: var(--card); outline: none; resize: vertical;
         }
         .hols-input:focus { border-color: var(--primary); }
         .btn-small {
             padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-            background: white; color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer;
+            background: var(--card); color: var(--text2); font-size: 12px; font-weight: 600; cursor: pointer;
         }
         .btn-small:active { transform: scale(0.96); }
         .account-row {
@@ -263,9 +266,9 @@
         .login-sub { font-size: 12px; color: var(--text2); text-align: center; margin-bottom: 6px; }
         .login-card input {
             border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 15px;
-            outline: none; background: #f8fafc;
+            outline: none; background: var(--surface2);
         }
-        .login-card input:focus { border-color: var(--primary); background: white; }
+        .login-card input:focus { border-color: var(--primary); background: var(--card); }
         .login-btn {
             padding: 12px; border-radius: 10px; border: none; font-size: 14px; font-weight: 700;
             background: var(--primary); color: white; cursor: pointer;
@@ -284,6 +287,101 @@
 
         .fade-in { animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== Chế độ tối ===== */
+        html[data-theme="dark"] {
+            --primary: #818cf8; --primary-light: #a5b4fc; --primary-bg: #272a4f;
+            --success: #34d399; --success-bg: #0f2e26;
+            --warning: #fbbf24; --warning-bg: #33280f;
+            --danger: #f87171; --danger-bg: #3a1c1c;
+            --bg: #0b1120; --card: #172033;
+            --surface2: #1d283d; --surface3: #222f47;
+            --sat: #2a2a1a; --sun: #33301a; --hol: #3a1c1c;
+            --text: #e2e8f0; --text2: #a3b1c6; --text3: #6b7a90;
+            --border: #2c3a52;
+            color-scheme: dark;
+        }
+        html[data-theme="dark"] .app-header { background: linear-gradient(135deg, #3730a3, #5b21b6); }
+        html[data-theme="dark"] .net-result { background: linear-gradient(135deg, #047857, #059669); }
+        html[data-theme="dark"] .btn-reset { border-color: #7f1d1d; }
+        input, select, textarea, button { color: var(--text); font-family: inherit; }
+
+        /* ===== Bảng OT ===== */
+        .section-title.with-tools { display: flex; justify-content: space-between; align-items: center; }
+        .tool-btn {
+            border: 1px solid var(--border); background: var(--card); color: var(--text2);
+            border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+            text-transform: none; letter-spacing: 0;
+        }
+        .tool-btn.on { background: var(--primary); border-color: var(--primary); color: white; }
+        .head-date.today { background: var(--primary); color: white; border-radius: 6px; }
+        .quick .ot-in { cursor: pointer; caret-color: transparent; }
+        td.holiday .ot-in.hol-dim { opacity: 0.45; }
+        td.holiday .ot-in.hol-main { box-shadow: inset 0 0 0 1px var(--danger); }
+        .nav-label { cursor: pointer; }
+
+        /* ===== Bảng chi tiết lương ===== */
+        .bd-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; font-size: 12px; border-bottom: 1px solid var(--surface2); }
+        .bd-row:last-child { border-bottom: none; }
+        .bd-row .label { color: var(--text2); }
+        .bd-row .label small { display: block; color: var(--text3); font-size: 10px; margin-top: 2px; }
+        .bd-row .val { font-weight: 700; white-space: nowrap; }
+        .bd-row.neg .val { color: var(--danger); }
+        .bd-row.pos .val { color: var(--success); }
+        .bd-row.muted .label, .bd-row.muted .val { color: var(--text3); font-weight: 600; }
+        .bd-row.total { background: var(--surface2); margin: 0 -14px; padding: 10px 14px; }
+        .bd-row.total .label, .bd-row.total .val { color: var(--text); font-weight: 800; }
+        .bd-row.taxable { background: var(--primary-bg); margin: 0 -14px; padding: 10px 14px; }
+        .bd-row.taxable .label, .bd-row.taxable .val { color: var(--primary); font-weight: 800; }
+        .card-actions { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--border); }
+        .card-actions .btn-small { flex: 1; padding: 9px 12px; }
+
+        /* ===== Thẻ phụ (tổng kết năm, net→gross) ===== */
+        .plain-card { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 12px; }
+        .plain-card .tax-card-body { padding: 4px 14px 10px; }
+        .callout { margin: 8px 0 4px; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+        .callout.refund { background: var(--success-bg); color: var(--success); }
+        .callout.owe { background: var(--danger-bg); color: var(--danger); }
+        .callout.even { background: var(--surface2); color: var(--text2); }
+        .mini-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+        .mini-table th { text-align: right; color: var(--text3); font-weight: 600; padding: 6px 0; border-bottom: 1px solid var(--border); }
+        .mini-table td { text-align: right; padding: 6px 0; border-bottom: 1px solid var(--surface2); font-size: 11px; height: auto; min-width: 0; }
+        .mini-table th:first-child, .mini-table td:first-child { text-align: left; }
+        .mini-table tr.cur td { color: var(--primary); font-weight: 700; }
+        details.more summary { cursor: pointer; font-size: 12px; color: var(--primary); font-weight: 600; padding: 6px 0; }
+        .ng-input { width: 100%; text-align: right; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 16px; font-weight: 700; background: var(--surface2); outline: none; }
+        .ng-input:focus { border-color: var(--primary); background: var(--card); }
+
+        /* ===== Cài đặt nhóm ===== */
+        .group-title { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px; margin: 14px 0 2px; }
+        .group-title:first-child { margin-top: 0; }
+        .carry { color: var(--text3); font-size: 10px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+        .sync-badge {
+            position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + var(--safe-bottom)); z-index: 150;
+            background: var(--text); color: var(--card); font-size: 12px; font-weight: 600;
+            padding: 8px 14px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: none; max-width: 90vw; text-align: center;
+        }
+        body.readonly .section input, body.readonly .section select, body.readonly .section textarea,
+        body.readonly .section .btn-reset { pointer-events: none; opacity: 0.6; }
+
+        /* ===== Phiếu lương ===== */
+        #slipOverlay { position: fixed; inset: 0; z-index: 900; background: rgba(15,23,42,0.55); display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: calc(20px + var(--safe-top)) 12px 20px; }
+        .slip { width: 100%; max-width: 480px; background: var(--card); border-radius: var(--radius); padding: 20px 18px; box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+        .slip-head { text-align: center; margin-bottom: 12px; }
+        .slip-head h2 { font-size: 17px; color: var(--primary); }
+        .slip-head div { font-size: 12px; color: var(--text2); margin-top: 2px; }
+        .slip .net-result { border-radius: 10px; margin-top: 10px; }
+        .slip-actions { display: flex; gap: 8px; margin-top: 14px; }
+        .slip-actions button { flex: 1; }
+        @media print {
+            body { padding: 0 !important; background: white !important; }
+            body > *:not(#slipOverlay) { display: none !important; }
+            #slipOverlay { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
+            .slip { box-shadow: none !important; max-width: none !important; }
+            .slip-actions { display: none !important; }
+            html[data-theme="dark"] { --card: #fff; --text: #1e293b; --text2: #64748b; --text3: #94a3b8; --surface2: #f8fafc; --primary: #4f46e5; --primary-bg: #eef2ff; --danger: #dc2626; --success: #059669; }
+        }
     </style>
 </head>
 <body>
@@ -292,9 +390,9 @@
     <div class="header-top">
         <div class="app-title">JEAMS Salary</div>
         <div class="header-nav">
-            <button class="nav-btn" onclick="changeMonth(-1)">&#8249;</button>
-            <span class="nav-label" id="navLabel"></span>
-            <button class="nav-btn" onclick="changeMonth(1)">&#8250;</button>
+            <button class="nav-btn" onclick="changeMonth(-1)" aria-label="Tháng trước">&#8249;</button>
+            <span class="nav-label" id="navLabel" onclick="goToday()" title="Về tháng hiện tại"></span>
+            <button class="nav-btn" onclick="changeMonth(1)" aria-label="Tháng sau">&#8250;</button>
         </div>
     </div>
     <div class="header-net">
@@ -328,10 +426,13 @@
     </div>
 </div>
 
-<div class="section">
-    <div class="section-title">Bảng chấm công OT</div>
+<div class="section" id="otSection">
+    <div class="section-title with-tools">
+        <span>Bảng chấm công OT</span>
+        <button type="button" class="tool-btn" id="quickBtn" onclick="toggleQuick()">Nhập nhanh: Tắt</button>
+    </div>
     <div class="table-card">
-        <div class="table-scroll">
+        <div class="table-scroll" id="tableScroll">
             <table id="mainTable">
                 <tr id="rDate"><td class="row-label">Ngày</td></tr>
                 <tr id="rDay"><td class="row-label">Thứ</td></tr>
@@ -341,6 +442,7 @@
             </table>
         </div>
     </div>
+    <div class="setting-hint" id="quickHint" style="display:none">Nhập nhanh: chạm vào ô để đổi số giờ 2 → 3 → 4 → 8 → trống.</div>
 </div>
 
 <div class="section">
@@ -361,7 +463,7 @@
     <div class="pie-row">
         <div class="stat-card">
             <div class="stat-card-title">Thống kê OT</div>
-            <div class="stat-row"><span class="label">Ngày công (T2-T6)</span><span class="val" id="stDays">0</span></div>
+            <div class="stat-row"><span class="label" id="stDaysLabel">Ngày công chuẩn</span><span class="val" id="stDays">0</span></div>
             <div class="stat-row"><span class="label">Công/ngày</span><span class="val" id="stDaily">0</span></div>
             <div class="stat-row"><span class="label">Công/giờ</span><span class="val" id="stHourly">0</span></div>
             <div class="stat-row"><span class="label">OT x1.5</span><span class="val" id="st15">0h</span></div>
@@ -378,20 +480,11 @@
 
 <div class="section">
     <div class="tax-card">
-        <div class="tax-card-header">Thuế TNCN & Thực nhận</div>
-        <div class="tax-card-body">
-            <div class="tax-row"><span class="label">Gross (Lương + OT)</span><span class="val" id="grVal">0</span></div>
-            <div class="tax-row bonus" id="bonusRow" style="display:none"><span class="label" id="bonusLabel">Thưởng</span><span class="val" id="bonusVal">0</span></div>
-            <div class="tax-row bh"><span class="label" id="bhxhLabel">BHXH + BHYT (9.5%)</span><span class="val" id="bhxhVal">0</span></div>
-            <div class="tax-row bh"><span class="label" id="bhtnLabel">BHTN (1%)</span><span class="val" id="bhtnVal">0</span></div>
-            <div class="tax-row"><span class="label">Giảm trừ bản thân</span><span class="val" id="deductSelfVal">11.000.000</span></div>
-            <div class="tax-row"><span class="label">Giảm trừ gia cảnh (<span id="nptDisplay">0</span> người x <span id="deductFamilyEach">6.200.000</span>)</span><span class="val" id="deductFamilyVal">0</span></div>
-            <div class="tax-row"><span class="label">Số người phụ thuộc</span><input type="number" class="tax-npt-input" id="npt" value="0" oninput="onEdit()"></div>
-            <div class="tax-row taxable"><span class="label">Thu nhập tính thuế</span><span class="val" id="taxableVal">0</span></div>
-        </div>
+        <div class="tax-card-header">Chi tiết lương & thuế TNCN</div>
+        <div class="tax-card-body" id="breakdown"></div>
         <div class="tax-bracket">
             <table>
-                <thead><tr><th>Mức thuế (Trđ)</th><th>T rate</th><th>Tiền thuế</th></tr></thead>
+                <thead><tr><th id="bracketHead">Bậc thuế (Trđ)</th><th>Thuế suất</th><th>Tiền thuế</th></tr></thead>
                 <tbody id="taxBody"></tbody>
                 <tr class="total-row"><td>TỔNG THUẾ TNCN</td><td></td><td id="totalTaxVal">0</td></tr>
             </table>
@@ -399,6 +492,27 @@
         <div class="net-result">
             <span class="net-label">THỰC NHẬN (NET)</span>
             <span class="net-amount" id="netVal">0 VNĐ</span>
+        </div>
+        <div class="card-actions">
+            <button type="button" class="btn-small" onclick="openSlip()">&#128196; Xem phiếu lương</button>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">Tổng kết năm <span id="ysYear"></span></div>
+    <div class="plain-card">
+        <div class="tax-card-body" id="yearBox"></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">Tính ngược Net → Gross</div>
+    <div class="plain-card">
+        <div class="tax-card-body">
+            <div class="setting-hint">Nhập mức lương thực nhận mong muốn. Dùng giảm trừ, người phụ thuộc, vùng và bảo hiểm của tháng đang xem; không tính OT, phụ cấp, thưởng.</div>
+            <input type="number" class="ng-input" id="ngNet" placeholder="Ví dụ 25000000" oninput="renderNetToGross()">
+            <div id="ngResult"></div>
         </div>
     </div>
 </div>
@@ -411,24 +525,71 @@
             <span class="arrow">&#9662;</span>
         </div>
         <div class="settings-body" id="settingsBody">
+            <div class="setting-hint">Mục có dấu <span class="carry">&#8635;</span>: tháng chưa nhập sẽ tự lấy theo tháng gần nhất trước đó.</div>
+
+            <div class="group-title">Lương & ngày công</div>
             <div class="setting-row">
-                <span class="setting-label">Lương cơ bản</span>
+                <span class="setting-label">Lương cơ bản <span class="carry">&#8635;</span></span>
                 <input type="number" class="setting-input" id="baseSal" oninput="onEdit()">
             </div>
             <div class="setting-row">
-                <span class="setting-label">Giảm trừ bản thân</span>
+                <span class="setting-label">Ngày công chuẩn <span class="carry">&#8635;</span><br><small>Dùng để tính lương ngày, lương giờ</small></span>
+                <select class="setting-select" id="dayMode" onchange="onEdit()">
+                    <option value="wd">T2–T6 thực tế</option>
+                    <option value="ws">T2–T7 thực tế</option>
+                    <option value="26">Cố định 26 ngày</option>
+                    <option value="24">Cố định 24 ngày</option>
+                    <option value="22">Cố định 22 ngày</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Giờ làm / ngày <span class="carry">&#8635;</span></span>
+                <input type="number" class="setting-input" id="hoursDay" step="0.5" oninput="onEdit()">
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Nghỉ không lương (ngày)<br><small>Từ 14 ngày trở lên: không đóng bảo hiểm tháng đó</small></span>
+                <input type="number" class="setting-input" id="unpaidDays" step="0.5" oninput="onEdit()">
+            </div>
+
+            <div class="group-title">Phụ cấp & khấu trừ</div>
+            <div class="setting-row">
+                <span class="setting-label">Phụ cấp chịu thuế <span class="carry">&#8635;</span><br><small>Trách nhiệm, chuyên cần, xăng xe khoán…</small></span>
+                <input type="number" class="setting-input" id="allowTax" oninput="onEdit()">
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Phụ cấp không chịu thuế <span class="carry">&#8635;</span><br><small>Khoản được miễn thuế theo quy định (ví dụ ăn ca)</small></span>
+                <input type="number" class="setting-input" id="allowFree" oninput="onEdit()">
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Đoàn phí công đoàn (%) <span class="carry">&#8635;</span><br><small>Trên lương đóng BHXH, tối đa 10% lương cơ sở</small></span>
+                <input type="number" class="setting-input" id="unionPct" step="0.1" oninput="onEdit()">
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Khấu trừ khác (sau thuế)<br><small>Tạm ứng, phạt, mua hàng nội bộ…</small></span>
+                <input type="number" class="setting-input" id="otherDeduct" oninput="onEdit()">
+            </div>
+
+            <div class="group-title">Giảm trừ gia cảnh</div>
+            <div class="setting-row">
+                <span class="setting-label">Giảm trừ bản thân <span class="carry">&#8635;</span></span>
                 <input type="number" class="setting-input" id="deductSelf" oninput="onEdit()">
             </div>
             <div class="setting-row">
-                <span class="setting-label">Giảm trừ gia cảnh / người</span>
+                <span class="setting-label">Giảm trừ / người phụ thuộc <span class="carry">&#8635;</span></span>
                 <input type="number" class="setting-input" id="deductFamily" oninput="onEdit()">
             </div>
             <div class="setting-row">
-                <span class="setting-label">Lương cơ sở<br><small>Trần BHXH, BHYT = 20 lần</small></span>
+                <span class="setting-label">Số người phụ thuộc <span class="carry">&#8635;</span></span>
+                <input type="number" class="setting-input" id="npt" min="0" oninput="onEdit()">
+            </div>
+
+            <div class="group-title">Bảo hiểm</div>
+            <div class="setting-row">
+                <span class="setting-label">Lương cơ sở <span class="carry">&#8635;</span><br><small>Trần BHXH, BHYT = 20 lần</small></span>
                 <input type="number" class="setting-input" id="baseRef" oninput="onEdit()">
             </div>
             <div class="setting-row">
-                <span class="setting-label">Vùng lương tối thiểu<br><small>Trần BHTN = 20 lần</small></span>
+                <span class="setting-label">Vùng lương tối thiểu <span class="carry">&#8635;</span><br><small>Trần BHTN = 20 lần</small></span>
                 <select class="setting-select" id="region" onchange="onEdit()">
                     <option value="1">Vùng I</option>
                     <option value="2">Vùng II</option>
@@ -437,18 +598,14 @@
                 </select>
             </div>
             <div class="setting-hint" id="bhCapNote"></div>
-            <div class="bonus-group">
-                <div class="bonus-group-title">Ngày lễ năm <span id="holsYear"></span></div>
-                <textarea class="hols-input" id="holsInput" rows="3" onchange="onHolsChange()"></textarea>
-                <div class="setting-hint">Định dạng dd/mm, cách nhau bằng dấu phẩy. Mặc định có sẵn Tết Âm lịch (5 ngày) và Giỗ Tổ; sửa lại theo lịch nghỉ chính thức của năm.</div>
-                <button type="button" class="btn-small" onclick="resetHolidays()">Khôi phục mặc định</button>
-            </div>
+
+            <div class="group-title">Thưởng</div>
             <div class="bonus-group">
                 <div class="bonus-group-title">Thưởng Tết</div>
                 <div class="bonus-row">
                     <label>Tháng</label>
                     <select class="setting-select" id="tetMonth" onchange="onEdit()"></select>
-                    <input type="number" class="setting-input" id="tetAmount" value="0" oninput="onEdit()">
+                    <input type="number" class="setting-input" id="tetAmount" oninput="onEdit()">
                 </div>
             </div>
             <div class="bonus-group">
@@ -456,9 +613,36 @@
                 <div class="bonus-row">
                     <label>Tháng</label>
                     <select class="setting-select" id="kpiMonth" onchange="onEdit()"></select>
-                    <input type="number" class="setting-input" id="kpiAmount" value="0" oninput="onEdit()">
+                    <input type="number" class="setting-input" id="kpiAmount" oninput="onEdit()">
                 </div>
             </div>
+
+            <div class="group-title">Ngày lễ</div>
+            <div class="bonus-group">
+                <div class="bonus-group-title">Ngày lễ năm <span id="holsYear"></span></div>
+                <textarea class="hols-input" id="holsInput" rows="3" onchange="onHolsChange()"></textarea>
+                <div class="setting-hint">Định dạng dd/mm, cách nhau bằng dấu phẩy. Mặc định có sẵn Tết Âm lịch (5 ngày) và Giỗ Tổ; sửa lại theo lịch nghỉ chính thức của năm.</div>
+                <button type="button" class="btn-small" onclick="resetHolidays()">Khôi phục mặc định</button>
+            </div>
+
+            <div class="group-title">Giao diện</div>
+            <div class="setting-row">
+                <span class="setting-label">Chế độ màu</span>
+                <select class="setting-select" id="themeSel" onchange="setTheme(this.value)">
+                    <option value="auto">Theo hệ thống</option>
+                    <option value="light">Sáng</option>
+                    <option value="dark">Tối</option>
+                </select>
+            </div>
+
+            <div class="group-title">Dữ liệu</div>
+            <div class="btn-row">
+                <button type="button" class="btn-small" onclick="exportJson()">&#11015; Xuất sao lưu (JSON)</button>
+                <button type="button" class="btn-small" onclick="$('importFile').click()">&#11014; Nhập từ file JSON</button>
+                <button type="button" class="btn-small" onclick="exportCsv()">&#128202; Xuất Excel (CSV) năm này</button>
+            </div>
+            <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJson(this)">
+
             <button class="btn-reset" onclick="resetData()">Xóa dữ liệu tháng này</button>
             <div class="account-row">
                 <span>Tài khoản: <b id="accountEmail"></b></span>
@@ -468,10 +652,31 @@
     </div>
 </div>
 
+<div id="syncBadge" class="sync-badge"></div>
+
+<div id="slipOverlay" onclick="if (event.target === this) closeSlip()">
+    <div class="slip">
+        <div class="slip-head">
+            <h2>PHIẾU LƯƠNG</h2>
+            <div id="slipMonth"></div>
+            <div id="slipEmail"></div>
+        </div>
+        <div id="slipBody"></div>
+        <div class="net-result">
+            <span class="net-label">THỰC NHẬN</span>
+            <span class="net-amount" id="slipNet"></span>
+        </div>
+        <div class="slip-actions">
+            <button type="button" class="login-btn" onclick="window.print()">In / Lưu PDF</button>
+            <button type="button" class="login-btn secondary" onclick="closeSlip()">Đóng</button>
+        </div>
+    </div>
+</div>
+
 <div id="authOverlay" class="overlay">
     <div id="authLoading" style="text-align:center">
         <div style="font-size:32px;margin-bottom:12px">&#9203;</div>
-        <div style="color:#64748b;font-size:14px;font-weight:600" id="authLoadingText">Đang khởi động...</div>
+        <div style="color:var(--text2);font-size:14px;font-weight:600" id="authLoadingText">Đang khởi động...</div>
     </div>
     <form id="loginForm" class="login-card" style="display:none" onsubmit="doLogin(event)">
         <div class="login-title">JEAMS Salary</div>
@@ -496,9 +701,14 @@ let charts = { y: null, m: null, t: null };
 let currentY, currentM;
 const f = new Intl.NumberFormat('vi-VN');
 const $ = id => document.getElementById(id);
+const fm = v => f.format(Math.round(v || 0));
 let appCache = {};
-let userRoot = null;      // 'users/<uid>/app' — chỉ ghi khi đã tải xong dữ liệu của tài khoản
-let persistTimer = null;
+let userRoot = null;      // 'users/<uid>/app' — chỉ ghi khi đã tải xong dữ liệu từ máy chủ
+let localKey = null;      // khóa cache trong máy (localStorage) của tài khoản
+let rendered = false;
+let persistTimer = null, localTimer = null;
+let lastResult = null, lastParams = null;
+let quickMode = localStorage.getItem('jeams_quick') === '1';
 
 // ================= Firebase =================
 const firebaseConfig = {
@@ -512,10 +722,16 @@ const firebaseConfig = {
 };
 // Database của dự án cũ (salary-sync-afbed), chỉ dùng để chép dữ liệu sang lần đầu đăng nhập
 const LEGACY_DATA_URL = 'https://salary-sync-afbed-default-rtdb.firebaseio.com/app.json';
+
 const firebaseLoaded = typeof firebase !== 'undefined';
 if (firebaseLoaded) firebase.initializeApp(firebaseConfig);
 const auth = firebaseLoaded ? firebase.auth() : null;
 const db = firebaseLoaded ? firebase.database() : null;
+// Bắt buộc đăng nhập mỗi lần mở/tải lại trang: phiên chỉ giữ trong bộ nhớ, không lưu vào máy
+let loggedInThisPage = false;
+const persistenceReady = firebaseLoaded
+    ? auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(e => console.warn('setPersistence', e))
+    : Promise.resolve();
 
 function withTimeout(p, ms) {
     return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
@@ -526,6 +742,13 @@ function dbSet(key, val) {
 }
 function dbRemove(key) {
     if (userRoot) db.ref(`${userRoot}/${key}`).remove().catch(e => console.warn('Xóa lỗi', key, e));
+}
+function saveLocal() {
+    if (!localKey) return;
+    clearTimeout(localTimer);
+    localTimer = setTimeout(() => {
+        try { localStorage.setItem(localKey, JSON.stringify(appCache)); } catch (e) { /* đầy bộ nhớ: bỏ qua */ }
+    }, 500);
 }
 
 function getCached(key) { return appCache[key] !== undefined ? appCache[key] : null; }
@@ -538,12 +761,31 @@ function setCached(key, val) {
     if (JSON.stringify(appCache[key]) === JSON.stringify(val)) return;
     appCache[key] = val;
     dbSet(key, val);
+    saveLocal();
 }
 function removeCached(key) {
     if (!(key in appCache)) return;
     delete appCache[key];
     dbRemove(key);
+    saveLocal();
 }
+
+// ================= Giao diện sáng / tối =================
+function applyTheme() {
+    const pref = localStorage.getItem('jeams_theme') || 'auto';
+    const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.content = dark ? '#3730a3' : '#4f46e5';
+    if (typeof Chart !== 'undefined') {
+        Chart.defaults.color = dark ? '#a3b1c6' : '#64748b';
+        Chart.defaults.borderColor = dark ? '#2c3a52' : '#eef2f7';
+        Object.keys(charts).forEach(k => { if (charts[k]) { charts[k].destroy(); charts[k] = null; } });
+        if (rendered) calc(false);
+    }
+}
+function setTheme(v) { localStorage.setItem('jeams_theme', v); applyTheme(); }
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
 // ================= Đăng nhập =================
 function showOverlay(mode, msg) {   // 'loading' | 'login' | 'error'
@@ -555,6 +797,12 @@ function showOverlay(mode, msg) {   // 'loading' | 'login' | 'error'
     if (msg && mode === 'error') $('loadErrorText').textContent = msg;
 }
 function hideOverlay() { $('authOverlay').style.display = 'none'; }
+function setSyncState(text, readonly) {
+    const b = $('syncBadge');
+    b.textContent = text || '';
+    b.style.display = text ? 'block' : 'none';
+    document.body.classList.toggle('readonly', !!readonly);
+}
 
 function setLoginMsg(text, ok) {
     const el = $('loginMsg');
@@ -576,7 +824,7 @@ function authErrorText(e) {
         'auth/weak-password': 'Mật khẩu cần tối thiểu 6 ký tự.',
         'auth/too-many-requests': 'Thử quá nhiều lần, vui lòng đợi một lúc.',
         'auth/network-request-failed': 'Không có kết nối mạng.',
-        'auth/operation-not-allowed': 'Firebase chưa bật đăng nhập Email/Password (xem FIREBASE_SETUP.md).'
+        'auth/operation-not-allowed': 'Firebase chưa bật đăng nhập Email/Password.'
     };
     return map[e && e.code] || ('Lỗi: ' + (e && e.message ? e.message : e));
 }
@@ -587,16 +835,16 @@ async function doLogin(ev) {
     ev.preventDefault();
     const { email, pass } = loginFields();
     setLoginMsg(''); setLoginBusy(true);
-    try { await auth.signInWithEmailAndPassword(email, pass); }
-    catch (e) { setLoginMsg(authErrorText(e)); }
+    try { await persistenceReady; loggedInThisPage = true; await auth.signInWithEmailAndPassword(email, pass); }
+    catch (e) { loggedInThisPage = false; setLoginMsg(authErrorText(e)); }
     finally { setLoginBusy(false); }
 }
 async function doSignup() {
     const { email, pass } = loginFields();
     if (!email || pass.length < 6) { setLoginMsg('Nhập email và mật khẩu (tối thiểu 6 ký tự).'); return; }
     setLoginMsg(''); setLoginBusy(true);
-    try { await auth.createUserWithEmailAndPassword(email, pass); }
-    catch (e) { setLoginMsg(authErrorText(e)); }
+    try { await persistenceReady; loggedInThisPage = true; await auth.createUserWithEmailAndPassword(email, pass); }
+    catch (e) { loggedInThisPage = false; setLoginMsg(authErrorText(e)); }
     finally { setLoginBusy(false); }
 }
 async function doReset() {
@@ -609,44 +857,69 @@ async function doReset() {
 }
 function doLogout() {
     flushPersist();
-    if (confirm('Đăng xuất khỏi tài khoản này?')) auth.signOut();
+    if (!confirm('Đăng xuất khỏi tài khoản này? Dữ liệu lưu tạm trên máy này cũng sẽ được xóa.')) return;
+    if (localKey) localStorage.removeItem(localKey);
+    auth.signOut();
+}
+
+function initPosition() {
+    const meta = appCache.meta || {};
+    const now = new Date();
+    currentY = meta.lastY || now.getFullYear();
+    currentM = meta.lastM || (now.getMonth() + 1);
 }
 
 if (!firebaseLoaded) {
     showOverlay('error', 'Không tải được Firebase. Kiểm tra kết nối mạng rồi thử lại.');
 } else auth.onAuthStateChanged(async user => {
     // Bản cũ dùng đăng nhập ẩn danh: bỏ phiên đó, yêu cầu đăng nhập thật
-    if (user && user.isAnonymous) { await auth.signOut(); return; }
+    // Phiên còn sót từ lần mở trước (bản cũ lưu đăng nhập, hoặc ẩn danh): đăng xuất, bắt đăng nhập lại
+    if (user && (user.isAnonymous || !loggedInThisPage)) { await auth.signOut(); return; }
     if (!user) {
-        userRoot = null;
-        appCache = {};
+        userRoot = null; localKey = null; appCache = {}; rendered = false;
+        setSyncState('');
         setLoginMsg('');
         showOverlay('login');
         return;
     }
     $('accountEmail').textContent = user.email || '';
-    showOverlay('loading', 'Đang tải dữ liệu...');
     const root = `users/${user.uid}/app`;
+    localKey = `jeams_cache_${user.uid}`;
+
+    // Có dữ liệu lưu trong máy: hiện ngay (chỉ xem) trong lúc tải từ máy chủ
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(localKey) || 'null'); } catch (e) { local = null; }
+    if (local && typeof local === 'object' && Object.keys(local).length) {
+        appCache = local;
+        initPosition();
+        renderAll();
+        hideOverlay();
+        setSyncState('Đang đồng bộ…', true);
+    } else {
+        showOverlay('loading', 'Đang tải dữ liệu...');
+    }
+
+    let server;
     try {
-        appCache = (await withTimeout(dbGet(root), 15000)) || {};
+        server = (await withTimeout(dbGet(root), 15000)) || {};
     } catch (e) {
         // Không đặt userRoot => không ghi gì, tránh ghi đè dữ liệu thật khi chưa tải được
-        showOverlay('error', e.message === 'timeout'
-            ? 'Không tải được dữ liệu (mạng chậm hoặc mất kết nối).'
-            : 'Không tải được dữ liệu: ' + e.message);
+        const msg = e.message === 'timeout' ? 'mạng chậm hoặc mất kết nối' : e.message;
+        if (rendered) setSyncState(`Không đồng bộ được (${msg}). Đang xem dữ liệu lưu trên máy — chỉ xem.`, true);
+        else showOverlay('error', `Không tải được dữ liệu (${msg}).`);
         return;
     }
+    appCache = server;
     userRoot = root;
     await maybeMigrateLegacy();
-    const meta = appCache.meta || {};
-    const now = new Date();
-    currentY = meta.lastY || now.getFullYear();
-    currentM = meta.lastM || (now.getMonth() + 1);
+    saveLocal();
+    if (!rendered) initPosition();
     renderAll();
     hideOverlay();
+    setSyncState('');
 });
 
-// Dữ liệu bản cũ nằm chung ở nhánh 'app/'. Lần đầu đăng nhập (tài khoản trống) thì đề nghị chép sang.
+// Lần đầu đăng nhập (tài khoản trống): đề nghị chép dữ liệu từ dự án cũ
 async function maybeMigrateLegacy() {
     if (Object.keys(appCache).length) return;
     let legacy;
@@ -728,7 +1001,7 @@ function leapMonthOffset(a11) {
     do { last = arc; i++; arc = sunLongitude(newMoonDay(k + i)); } while (arc !== last && i < 14);
     return i - 1;
 }
-// Trả về số ngày Julius của ngày âm lịch (tháng không nhuận)
+// Số ngày Julius của một ngày âm lịch (tháng không nhuận)
 function lunarToJd(lDay, lMonth, lYear) {
     let a11, b11;
     if (lMonth < 11) { a11 = lunarMonth11(lYear - 1); b11 = lunarMonth11(lYear); }
@@ -787,8 +1060,8 @@ function resetHolidays() {
     calc(false);
 }
 
-// ================= Bảo hiểm =================
-// Lương tối thiểu vùng (I..IV) theo thời điểm
+// ================= Quy định theo thời điểm =================
+// Lương tối thiểu vùng (I..IV)
 function regionMinWage(y, m, region) {
     let table;
     if (y >= 2026) table = [5310000, 4730000, 4140000, 3700000];            // NĐ 293/2025, từ 01/01/2026
@@ -796,30 +1069,235 @@ function regionMinWage(y, m, region) {
     else table = [4680000, 4160000, 3640000, 3250000];                      // NĐ 38/2022
     return table[(region || 1) - 1] || table[0];
 }
-// Lương cơ sở mặc định theo thời điểm (sửa được trong Cài đặt)
+// Lương cơ sở mặc định (sửa được trong Cài đặt)
 function defaultBaseRef(y, m) {
     if (y > 2024 || (y === 2024 && m >= 7)) return 2340000;
     if (y > 2023 || (y === 2023 && m >= 7)) return 1800000;
     return 1490000;
 }
+// Biểu thuế lũy tiến từng phần theo tháng: từ kỳ tính thuế 2026 là 5 bậc, trước đó 7 bậc
+function taxBrackets(y) {
+    if (y >= 2026) return [
+        { m: 'Đến 10', r: 0.05, limit: 10e6 },
+        { m: '10 - 30', r: 0.10, limit: 20e6 },
+        { m: '30 - 60', r: 0.20, limit: 30e6 },
+        { m: '60 - 100', r: 0.30, limit: 40e6 },
+        { m: 'Trên 100', r: 0.35, limit: Infinity }
+    ];
+    return [
+        { m: 'Đến 5', r: 0.05, limit: 5e6 },
+        { m: '5 - 10', r: 0.10, limit: 5e6 },
+        { m: '10 - 18', r: 0.15, limit: 8e6 },
+        { m: '18 - 32', r: 0.20, limit: 14e6 },
+        { m: '32 - 52', r: 0.25, limit: 20e6 },
+        { m: '52 - 80', r: 0.30, limit: 28e6 },
+        { m: 'Trên 80', r: 0.35, limit: Infinity }
+    ];
+}
+// months = 1 cho thuế tháng, 12 cho quyết toán năm
+function progressiveTax(amount, y, months = 1) {
+    let rem = Math.max(0, amount), tax = 0;
+    const details = [];
+    taxBrackets(y).forEach(s => {
+        const chunk = Math.min(rem, s.limit * months);
+        if (chunk > 0) {
+            const t = chunk * s.r;
+            tax += t; rem -= chunk;
+            details.push({ m: s.m, r: s.r, t });
+        }
+    });
+    return { tax, details };
+}
 
-// ================= Cài đặt theo tháng =================
-const MONTH_FIELDS = ['baseSal', 'deductSelf', 'deductFamily', 'npt', 'baseRef', 'region'];
-function monthKey(k) { return `${k}_${currentY}_${currentM}`; }
-function monthDefaults() {
+// ================= Dữ liệu theo tháng =================
+// carry: tháng chưa nhập thì lấy theo tháng gần nhất trước đó
+const FIELDS = {
+    baseSal:      { def: 21000000, carry: true },
+    dayMode:      { def: 'wd', carry: true, str: true },
+    hoursDay:     { def: 8, carry: true },
+    unpaidDays:   { def: 0 },
+    allowTax:     { def: 0, carry: true },
+    allowFree:    { def: 0, carry: true },
+    unionPct:     { def: 0, carry: true },
+    otherDeduct:  { def: 0 },
+    deductSelf:   { def: 11000000, carry: true },
+    deductFamily: { def: 6200000, carry: true },
+    npt:          { def: 0, carry: true },
+    baseRef:      { def: null, carry: true },
+    region:       { def: 1, carry: true }
+};
+const FIELD_KEYS = Object.keys(FIELDS);
+function fieldDefault(k, y, m) { return k === 'baseRef' ? defaultBaseRef(y, m) : FIELDS[k].def; }
+function monthVal(k, y, m) {
+    const v = appCache[`${k}_${y}_${m}`];
+    if (v !== undefined && v !== null) return v;
+    if (FIELDS[k].carry) {
+        let yy = y, mm = m;
+        for (let i = 0; i < 60; i++) {
+            if (--mm < 1) { mm = 12; yy--; }
+            const pv = appCache[`${k}_${yy}_${mm}`];
+            if (pv !== undefined && pv !== null) return pv;
+        }
+    }
+    return fieldDefault(k, y, m);
+}
+function toNum(v, def) {
+    const n = Number(v);
+    return v === '' || v === null || v === undefined || !Number.isFinite(n) ? def : n;
+}
+function bonusFor(y, m, src) {
+    const get = (k, def) => src ? src[k] : (getCached(`${k}_${y}`) ?? def);
+    const tM = toNum(get('tetM', 1), 1), tA = toNum(get('tetA', 0), 0);
+    const kM = toNum(get('kpiM', 3), 3), kA = toNum(get('kpiA', 0), 0);
+    let bonus = 0, text = '';
+    if (m === tM && tA) { bonus += tA; text = 'Thưởng Tết'; }
+    if (m === kM && kA) { bonus += kA; text += (text ? ' & ' : '') + 'Thưởng KPI'; }
+    return { bonus, text };
+}
+// Tham số một tháng lấy từ dữ liệu đã lưu
+function paramsFromCache(y, m) {
+    const p = {};
+    FIELD_KEYS.forEach(k => {
+        const v = monthVal(k, y, m);
+        p[k] = FIELDS[k].str ? String(v) : toNum(v, fieldDefault(k, y, m));
+    });
+    p.otData = getCached(`otData_${y}_${m}`) || {};
+    Object.assign(p, bonusFor(y, m));
+    return p;
+}
+// Tháng có dữ liệu do người dùng nhập (để tính biểu đồ, tổng kết năm)
+function monthsWithData(y) {
+    const set = new Set();
+    const re = new RegExp(`_${y}_(\\d{1,2})$`);
+    Object.keys(appCache).forEach(k => { const mt = k.match(re); if (mt) set.add(+mt[1]); });
+    return set;
+}
+
+function stdDays(y, m, mode) {
+    if (mode === 'wd' || mode === 'ws') {
+        const dim = new Date(y, m, 0).getDate();
+        let n = 0;
+        for (let d = 1; d <= dim; d++) {
+            const wd = new Date(y, m - 1, d).getDay();
+            if (wd !== 0 && (mode === 'ws' || wd !== 6)) n++;
+        }
+        return n;
+    }
+    return toNum(mode, 26);
+}
+
+// ================= Tính lương một tháng (hàm thuần) =================
+function computeMonth(y, m, p) {
+    const dim = new Date(y, m, 0).getDate();
+    const std = stdDays(y, m, p.dayMode) || 1;
+    const daily = p.baseSal / std;
+    const hourly = daily / (p.hoursDay || 8);
+
+    let s15 = 0, s20 = 0, s30 = 0;
+    const perDay = new Array(dim).fill(0);
+    const ot = p.otData || {};
+    Object.keys(ot).forEach(d => {
+        const row = ot[d];
+        if (!row || typeof row !== 'object') return;
+        const di = parseInt(d);
+        ['15', '20', '30'].forEach(r => {
+            const v = parseFloat(String(row[r] ?? '').replace(',', '.')) || 0;
+            if (!v) return;
+            if (r === '15') s15 += v; else if (r === '20') s20 += v; else s30 += v;
+            if (di >= 1 && di <= dim) perDay[di - 1] += v;
+        });
+    });
+    const otHours = s15 + s20 + s30;
+    const otMoney = (s15 * 1.5 + s20 * 2 + s30 * 3) * hourly;
+    // Phần tiền OT trả cao hơn lương giờ bình thường được miễn thuế TNCN
+    const otExempt = (s15 * 0.5 + s20 * 1 + s30 * 2) * hourly;
+
+    const unpaidDays = Math.min(Math.max(0, p.unpaidDays || 0), std);
+    const unpaid = unpaidDays * daily;
+    const salary = p.baseSal - unpaid;
+    const gross = salary + otMoney + p.allowTax + p.allowFree + p.bonus;
+
+    // Bảo hiểm trên lương hợp đồng, có trần; nghỉ không lương từ 14 ngày thì không đóng
+    const noInsurance = unpaidDays >= 14;
+    const insured = noInsurance ? 0 : p.baseSal;
+    const minWage = regionMinWage(y, m, p.region);
+    const capSI = 20 * p.baseRef, capUI = 20 * minWage;
+    const bhxh = Math.min(insured, capSI) * 0.095;
+    const bhtn = Math.min(insured, capUI) * 0.01;
+    const bh = bhxh + bhtn;
+    const union = Math.min(Math.min(insured, capSI) * (p.unionPct || 0) / 100, p.baseRef * 0.1);
+
+    const taxIncome = Math.max(0, gross - p.allowFree - otExempt);
+    const famDeduct = p.npt * p.deductFamily;
+    const taxable = Math.max(0, taxIncome - bh - p.deductSelf - famDeduct);
+    const { tax, details } = progressiveTax(taxable, y, 1);
+    const net = Math.round(gross - bh - tax - union - (p.otherDeduct || 0));
+
     return {
-        baseSal: 21000000, deductSelf: 11000000, deductFamily: 6200000, npt: 0,
-        baseRef: defaultBaseRef(currentY, currentM), region: 1
+        y, m, std, daily, hourly, s15, s20, s30, otHours, perDay, otMoney, otExempt,
+        unpaidDays, unpaid, salary, gross, noInsurance, insured, minWage, capSI, capUI,
+        bhxh, bhtn, bh, union, taxIncome, famDeduct, taxable, tax, details, net,
+        baseSal: p.baseSal, allowTax: p.allowTax, allowFree: p.allowFree, bonus: p.bonus, bonusText: p.text,
+        deductSelf: p.deductSelf, deductFamily: p.deductFamily, npt: p.npt, otherDeduct: p.otherDeduct || 0
     };
+}
+
+// Các dòng chi tiết lương (dùng chung cho thẻ chi tiết và phiếu lương)
+function breakdownRows(r) {
+    const rows = [];
+    rows.push({ label: 'Lương cơ bản', val: fm(r.baseSal) });
+    if (r.unpaid > 0) rows.push({ label: `Nghỉ không lương (${r.unpaidDays} ngày)`, val: '−' + fm(r.unpaid), cls: 'neg' });
+    if (r.otHours > 0) rows.push({ label: `Tiền OT (${r.otHours}h)`, sub: `Trong đó miễn thuế: ${fm(r.otExempt)}`, val: fm(r.otMoney) });
+    if (r.allowTax) rows.push({ label: 'Phụ cấp chịu thuế', val: fm(r.allowTax) });
+    if (r.allowFree) rows.push({ label: 'Phụ cấp không chịu thuế', val: fm(r.allowFree) });
+    if (r.bonus) rows.push({ label: r.bonusText || 'Thưởng', val: '+' + fm(r.bonus), cls: 'pos' });
+    rows.push({ label: 'Tổng thu nhập (Gross)', val: fm(r.gross), cls: 'total' });
+    const capped = r.insured > r.capSI ? ' · đã chạm trần' : '';
+    rows.push({ label: 'BHXH + BHYT (9.5%)' + capped, sub: r.noInsurance ? 'Nghỉ không lương ≥ 14 ngày: không đóng' : '', val: '−' + fm(r.bhxh), cls: 'neg' });
+    rows.push({ label: 'BHTN (1%)' + (r.insured > r.capUI ? ' · đã chạm trần' : ''), val: '−' + fm(r.bhtn), cls: 'neg' });
+    rows.push({ label: 'Thu nhập chịu thuế', sub: 'Gross trừ OT miễn thuế và phụ cấp không chịu thuế', val: fm(r.taxIncome), cls: 'muted' });
+    rows.push({ label: 'Giảm trừ bản thân', val: fm(r.deductSelf), cls: 'muted' });
+    rows.push({ label: `Giảm trừ người phụ thuộc (${r.npt} × ${fm(r.deductFamily)})`, val: fm(r.famDeduct), cls: 'muted' });
+    rows.push({ label: 'Thu nhập tính thuế', val: fm(r.taxable), cls: 'taxable' });
+    rows.push({ label: 'Thuế TNCN', val: '−' + fm(r.tax), cls: 'neg' });
+    if (r.union) rows.push({ label: 'Đoàn phí công đoàn', val: '−' + fm(r.union), cls: 'neg' });
+    if (r.otherDeduct) rows.push({ label: 'Khấu trừ khác', val: '−' + fm(r.otherDeduct), cls: 'neg' });
+    return rows;
+}
+function rowsHtml(rows) {
+    return rows.map(x => `<div class="bd-row ${x.cls || ''}"><span class="label">${x.label}${x.sub ? `<small>${x.sub}</small>` : ''}</span><span class="val">${x.val}</span></div>`).join('');
+}
+
+// Tham số của tháng đang xem, đọc từ ô nhập
+function paramsFromUI() {
+    const p = {};
+    FIELD_KEYS.forEach(k => {
+        const def = monthVal(k, currentY, currentM);
+        p[k] = FIELDS[k].str ? ($(k).value || String(def)) : readNum(k, toNum(def, fieldDefault(k, currentY, currentM)));
+    });
+    p.npt = Math.max(0, Math.floor(p.npt));
+    const otData = {};
+    document.querySelectorAll('.ot-in').forEach(i => {
+        const raw = i.value.trim();
+        if (raw !== '') (otData[i.dataset.d] = otData[i.dataset.d] || {})[i.dataset.r] = raw;
+    });
+    p.otData = otData;
+    p.year = {
+        tetM: parseInt($('tetMonth').value) || 1, tetA: readNum('tetAmount', 0),
+        kpiM: parseInt($('kpiMonth').value) || 3, kpiA: readNum('kpiAmount', 0)
+    };
+    Object.assign(p, bonusFor(currentY, currentM, p.year));
+    return p;
 }
 // Ô trống => mặc định; nhập 0 => 0
 function readNum(id, def) {
     const v = String($(id).value).trim();
     if (v === '') return def;
-    const n = Number(v);
+    const n = Number(v.replace(',', '.'));
     return Number.isFinite(n) ? n : def;
 }
 
+// ================= Hiển thị =================
 function renderAll() {
     const tM = $('tetMonth'), kM = $('kpiMonth');
     if (!tM.options.length) {
@@ -828,32 +1306,41 @@ function renderAll() {
             kM.add(new Option(`T${i}`, i));
         }
     }
+    $('themeSel').value = localStorage.getItem('jeams_theme') || 'auto';
+    updateQuickUI();
     updateNavLabel();
     loadSettings();
     buildTable();
+    rendered = true;
     calc(false);
+    scrollToToday();
 }
 
 function updateNavLabel() {
     $('navLabel').textContent = `Tháng ${currentM} / ${currentY}`;
 }
-
-function changeMonth(dir) {
+function moveTo(y, m) {
     if (currentY === undefined) return;
     flushPersist();
-    currentM += dir;
-    if (currentM > 12) { currentM = 1; currentY++; }
-    if (currentM < 1) { currentM = 12; currentY--; }
+    currentY = y; currentM = m;
     setCached('meta', { lastY: currentY, lastM: currentM });
     updateNavLabel();
     loadSettings();
     buildTable();
     calc(false);
+    scrollToToday();
 }
+function changeMonth(dir) {
+    if (currentY === undefined) return;
+    let y = currentY, m = currentM + dir;
+    if (m > 12) { m = 1; y++; }
+    if (m < 1) { m = 12; y--; }
+    moveTo(y, m);
+}
+function goToday() { const n = new Date(); moveTo(n.getFullYear(), n.getMonth() + 1); }
 
 function loadSettings() {
-    const d = monthDefaults();
-    MONTH_FIELDS.forEach(k => { $(k).value = getCached(monthKey(k)) ?? d[k]; });
+    FIELD_KEYS.forEach(k => { $(k).value = monthVal(k, currentY, currentM); });
     $('tetMonth').value = getCached(`tetM_${currentY}`) ?? 1;
     $('tetAmount').value = getCached(`tetA_${currentY}`) ?? 0;
     $('kpiMonth').value = getCached(`kpiM_${currentY}`) ?? 3;
@@ -864,8 +1351,10 @@ function loadSettings() {
 
 function buildTable() {
     const dCount = new Date(currentY, currentM, 0).getDate();
-    const saved = getCached(monthKey('otData')) || {};
+    const saved = getCached(`otData_${currentY}_${currentM}`) || {};
     const hols = getHolidays(currentY);
+    const now = new Date();
+    const isCurMonth = now.getFullYear() === currentY && now.getMonth() + 1 === currentM;
 
     ['rDate', 'rDay', 'r15', 'r20', 'r30'].forEach(id => {
         const r = $(id);
@@ -874,19 +1363,51 @@ function buildTable() {
 
     for (let d = 1; d <= dCount; d++) {
         const day = new Date(currentY, currentM - 1, d).getDay();
-        const dateStr = `${pad2(d)}/${pad2(currentM)}`;
+        const isHol = hols.includes(`${pad2(d)}/${pad2(currentM)}`);
         let cls = '';
         if (day === 0) cls = 'cn'; else if (day === 6) cls = 't7';
-        if (hols.includes(dateStr)) cls = 'holiday';
+        if (isHol) cls = 'holiday';
+        const today = isCurMonth && d === now.getDate() ? ' today' : '';
 
-        $('rDate').insertAdjacentHTML('beforeend', `<td class="head-date ${cls}">${pad2(d)}</td>`);
+        $('rDate').insertAdjacentHTML('beforeend', `<td class="head-date ${cls}${today}" data-day="${d}">${pad2(d)}</td>`);
         $('rDay').insertAdjacentHTML('beforeend', `<td class="${cls}">${['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][day]}</td>`);
         ['15', '20', '30'].forEach(rate => {
             const val = (saved[d] && saved[d][rate]) || '';
+            const holCls = isHol ? (rate === '30' ? ' hol-main' : ' hol-dim') : '';
             $(`r${rate}`).insertAdjacentHTML('beforeend',
-                `<td class="${cls}" onclick="this.querySelector('input').focus()"><input type="tel" inputmode="decimal" class="ot-in" data-d="${d}" data-r="${rate}" value="${val}" oninput="onEdit()"></td>`);
+                `<td class="${cls}"><input type="tel" inputmode="${quickMode ? 'none' : 'decimal'}" ${quickMode ? 'readonly' : ''} class="ot-in${holCls}" data-d="${d}" data-r="${rate}" value="${val}" oninput="onEdit()" onclick="onCellClick(this)"${isHol && rate === '30' ? ' placeholder="lễ"' : ''}></td>`);
         });
     }
+}
+function scrollToToday() {
+    const cell = document.querySelector('#rDate .today');
+    const sc = $('tableScroll');
+    if (cell && sc) sc.scrollLeft = Math.max(0, cell.offsetLeft - 60 - sc.clientWidth / 3);
+    else if (sc) sc.scrollLeft = 0;
+}
+
+// Nhập nhanh: chạm để đổi số giờ
+const QUICK_STEPS = ['', '2', '3', '4', '8'];
+function onCellClick(input) {
+    if (!quickMode) return;
+    const idx = QUICK_STEPS.indexOf(input.value.trim());
+    input.value = QUICK_STEPS[(idx + 1) % QUICK_STEPS.length];
+    onEdit();
+}
+function toggleQuick() {
+    quickMode = !quickMode;
+    localStorage.setItem('jeams_quick', quickMode ? '1' : '0');
+    updateQuickUI();
+    document.querySelectorAll('.ot-in').forEach(i => {
+        i.readOnly = quickMode;
+        i.inputMode = quickMode ? 'none' : 'decimal';
+    });
+}
+function updateQuickUI() {
+    $('quickBtn').textContent = 'Nhập nhanh: ' + (quickMode ? 'Bật' : 'Tắt');
+    $('quickBtn').classList.toggle('on', quickMode);
+    $('quickHint').style.display = quickMode ? 'block' : 'none';
+    $('otSection').classList.toggle('quick', quickMode);
 }
 
 // Người dùng sửa => tính lại và lưu (gộp nhiều lần gõ thành 1 lần ghi)
@@ -907,7 +1428,7 @@ document.addEventListener('visibilitychange', () => {
 function resetData() {
     if (!confirm('Xóa toàn bộ dữ liệu của tháng này?')) return;
     clearTimeout(persistTimer); persistTimer = null;
-    [...MONTH_FIELDS, 'otData', 'net', 'otTotal'].forEach(k => removeCached(monthKey(k)));
+    [...FIELD_KEYS, 'otData', 'net', 'otTotal'].forEach(k => removeCached(`${k}_${currentY}_${currentM}`));
     loadSettings();
     buildTable();
     calc(false);
@@ -919,162 +1440,215 @@ function toggleSettings() {
 }
 
 function calc(persist = false) {
-    if (currentY === undefined) return;
-    const def = monthDefaults();
-    const base = readNum('baseSal', def.baseSal);
-    const deductSelf = readNum('deductSelf', def.deductSelf);
-    const deductFamily = readNum('deductFamily', def.deductFamily);
-    const npt = Math.max(0, Math.floor(readNum('npt', 0)));
-    const baseRef = readNum('baseRef', def.baseRef);
-    const region = parseInt($('region').value) || 1;
-    const tM = parseInt($('tetMonth').value);
-    const tA = readNum('tetAmount', 0);
-    const kM = parseInt($('kpiMonth').value);
-    const kA = readNum('kpiAmount', 0);
+    if (currentY === undefined || !rendered) return;
+    const p = paramsFromUI();
+    const r = computeMonth(currentY, currentM, p);
+    lastResult = r; lastParams = p;
 
-    let s15 = 0, s20 = 0, s30 = 0, workDays = 0;
-    const mOTData = [], storage = {};
-    const totalDaysInMonth = new Date(currentY, currentM, 0).getDate();
+    $('headerNet').textContent = fm(r.net) + ' VNĐ';
+    $('sOT').textContent = r.otHours + 'h';
+    $('sGross').textContent = formatShort(r.gross);
+    $('sTax').textContent = formatShort(r.tax);
+    $('sNet').textContent = formatShort(r.net);
 
-    for (let d = 1; d <= totalDaysInMonth; d++) {
-        const day = new Date(currentY, currentM - 1, d).getDay();
-        if (day !== 0 && day !== 6) workDays++;
-        mOTData[d - 1] = 0;
-    }
+    const modeLabel = { wd: 'T2–T6', ws: 'T2–T7' }[p.dayMode] || 'cố định';
+    $('stDaysLabel').textContent = `Ngày công chuẩn (${modeLabel})`;
+    $('stDays').textContent = r.std;
+    $('stDaily').textContent = fm(r.daily);
+    $('stHourly').textContent = fm(r.hourly);
+    $('st15').textContent = r.s15 + 'h';
+    $('st20').textContent = r.s20 + 'h';
+    $('st30').textContent = r.s30 + 'h';
+    $('stTotalOT').textContent = r.otHours + 'h';
 
-    document.querySelectorAll('.ot-in').forEach(i => {
-        const d = parseInt(i.dataset.d), r = i.dataset.r, raw = i.value.trim();
-        const v = parseFloat(raw.replace(',', '.')) || 0;
-        if (raw !== '') { (storage[d] = storage[d] || {})[r] = raw; }
-        if (r === '15') s15 += v; else if (r === '20') s20 += v; else s30 += v;
-        mOTData[d - 1] += v;
-    });
-
-    const daily = base / (workDays || 1);
-    const hourly = daily / 8;
-    const totalOTHours = s15 + s20 + s30;
-    const otMoney = (s15 * 1.5 + s20 * 2 + s30 * 3) * hourly;
-
-    let currentMonthBonus = 0, bonusText = '';
-    if (currentM === tM) { currentMonthBonus += tA; bonusText += 'Thưởng Tết '; }
-    if (currentM === kM) { currentMonthBonus += kA; bonusText += (bonusText ? '& ' : '') + 'Thưởng KPI'; }
-
-    const gross = base + otMoney + currentMonthBonus;
-
-    // Bảo hiểm có mức trần
-    const minWage = regionMinWage(currentY, currentM, region);
-    const capSI = 20 * baseRef;     // BHXH 8% + BHYT 1.5%
-    const capUI = 20 * minWage;     // BHTN 1%
-    const bhxh = Math.min(base, capSI) * 0.095;
-    const bhtn = Math.min(base, capUI) * 0.01;
-    const bh = bhxh + bhtn;
-
-    const totalDeductFamily = npt * deductFamily;
-    const taxable = Math.max(0, gross - bh - deductSelf - totalDeductFamily);
-
-    let tax = 0, taxDetails = '';
-    const steps = [
-        { m: 'Đến 10', r: 0.05, limit: 10e6 },
-        { m: '10 - 30', r: 0.1, limit: 20e6 },
-        { m: '30 - 60', r: 0.2, limit: 30e6 },
-        { m: '60 - 100', r: 0.3, limit: 40e6 },
-        { m: 'Trên 100', r: 0.35, limit: Infinity }
-    ];
-    let tempRem = taxable;
-    steps.forEach(s => {
-        const chunk = Math.min(tempRem, s.limit);
-        if (chunk > 0) {
-            const t = chunk * s.r;
-            tax += t; tempRem -= chunk;
-            taxDetails += `<tr><td>${s.m}</td><td>${s.r * 100}%</td><td>${f.format(Math.round(t))}</td></tr>`;
-        }
-    });
-    $('taxBody').innerHTML = taxDetails || '<tr><td colspan="3" style="text-align:center;color:var(--text3)">Không phát sinh thuế</td></tr>';
-
-    const net = Math.round(gross - bh - tax);
-
-    $('headerNet').textContent = f.format(net) + ' VNĐ';
-    $('sOT').textContent = totalOTHours + 'h';
-    $('sGross').textContent = formatShort(gross);
-    $('sTax').textContent = formatShort(tax);
-    $('sNet').textContent = formatShort(net);
-
-    $('stDays').textContent = workDays;
-    $('stDaily').textContent = f.format(Math.round(daily));
-    $('stHourly').textContent = f.format(Math.round(hourly));
-    $('st15').textContent = s15 + 'h';
-    $('st20').textContent = s20 + 'h';
-    $('st30').textContent = s30 + 'h';
-    $('stTotalOT').textContent = totalOTHours + 'h';
-
-    $('grVal').textContent = f.format(Math.round(base + otMoney));
-
-    const bRow = $('bonusRow');
-    if (currentMonthBonus > 0) {
-        bRow.style.display = 'flex';
-        $('bonusLabel').textContent = bonusText;
-        $('bonusVal').textContent = '+' + f.format(currentMonthBonus);
-    } else {
-        bRow.style.display = 'none';
-    }
-
-    $('bhxhLabel').textContent = 'BHXH + BHYT (9.5%)' + (base > capSI ? ' · đã chạm trần' : '');
-    $('bhtnLabel').textContent = 'BHTN (1%)' + (base > capUI ? ' · đã chạm trần' : '');
-    $('bhxhVal').textContent = f.format(Math.round(bhxh));
-    $('bhtnVal').textContent = f.format(Math.round(bhtn));
+    $('breakdown').innerHTML = rowsHtml(breakdownRows(r));
+    $('bracketHead').textContent = `Bậc thuế (Trđ, biểu ${currentY >= 2026 ? '5' : '7'} bậc)`;
+    $('taxBody').innerHTML = r.details.map(d => `<tr><td>${d.m}</td><td>${Math.round(d.r * 100)}%</td><td>${fm(d.t)}</td></tr>`).join('')
+        || '<tr><td colspan="3" style="text-align:center;color:var(--text3)">Không phát sinh thuế</td></tr>';
+    $('totalTaxVal').textContent = fm(r.tax);
+    $('netVal').textContent = fm(r.net) + ' VNĐ';
     $('bhCapNote').textContent =
-        `Trần BHXH/BHYT: ${f.format(capSI)} · Trần BHTN (vùng ${['I', 'II', 'III', 'IV'][region - 1]}, lương tối thiểu ${f.format(minWage)}): ${f.format(capUI)}`;
-
-    $('deductSelfVal').textContent = f.format(deductSelf);
-    $('nptDisplay').textContent = npt;
-    $('deductFamilyEach').textContent = f.format(deductFamily);
-    $('deductFamilyVal').textContent = f.format(totalDeductFamily);
-    $('taxableVal').textContent = f.format(Math.round(taxable));
-    $('totalTaxVal').textContent = f.format(Math.round(tax));
-    $('netVal').textContent = f.format(net) + ' VNĐ';
+        `Trần BHXH/BHYT: ${fm(r.capSI)} · Trần BHTN (vùng ${['I', 'II', 'III', 'IV'][p.region - 1] || 'I'}, lương tối thiểu ${fm(r.minWage)}): ${fm(r.capUI)}`;
 
     if (persist) {
-        const vals = { baseSal: base, deductSelf, deductFamily, npt, baseRef, region };
-        MONTH_FIELDS.forEach(k => setCached(monthKey(k), vals[k]));
-        setCached(`tetM_${currentY}`, tM);
-        setCached(`tetA_${currentY}`, tA);
-        setCached(`kpiM_${currentY}`, kM);
-        setCached(`kpiA_${currentY}`, kA);
-        setCached(monthKey('otData'), storage);
-        setCached(monthKey('net'), net);
-        setCached(monthKey('otTotal'), totalOTHours);
+        FIELD_KEYS.forEach(k => setCached(`${k}_${currentY}_${currentM}`, p[k]));
+        setCached(`tetM_${currentY}`, p.year.tetM);
+        setCached(`tetA_${currentY}`, p.year.tetA);
+        setCached(`kpiM_${currentY}`, p.year.kpiM);
+        setCached(`kpiA_${currentY}`, p.year.kpiA);
+        setCached(`otData_${currentY}_${currentM}`, p.otData);
     }
 
-    updateCharts(mOTData, { s15, s20, s30 }, net, totalOTHours);
+    const year = yearResults(r);
+    renderYear(year);
+    updateCharts(r, year);
+    renderNetToGross();
 }
 
 function formatShort(v) {
     if (v >= 1e9) return (v / 1e9).toFixed(1) + ' tỷ';
     if (v >= 1e6) return (v / 1e6).toFixed(1) + ' tr';
     if (v >= 1e3) return (v / 1e3).toFixed(0) + 'k';
-    return f.format(Math.round(v));
+    return fm(v);
 }
 
-function updateCharts(mOT, types, curNet, curOT) {
-    if (typeof Chart === 'undefined') return;
-    const yLabels = [], yNet = [], yOT = [];
-    let totalYearNet = 0, totalYearOT = 0;
+// ================= Tổng kết năm =================
+function yearResults(cur) {
+    const months = monthsWithData(currentY);
+    months.add(currentM);
+    const list = [];
+    for (let m = 1; m <= 12; m++) {
+        if (!months.has(m)) continue;
+        list.push(m === currentM ? cur : computeMonth(currentY, m, paramsFromCache(currentY, m)));
+    }
+    return list;
+}
+function renderYear(list) {
+    $('ysYear').textContent = currentY;
+    const sum = k => list.reduce((s, r) => s + (r[k] || 0), 0);
+    const gross = sum('gross'), taxIncome = sum('taxIncome'), bh = sum('bh'), net = sum('net'), withheld = sum('tax');
+    const deduct = list.reduce((s, r) => s + r.deductSelf + r.famDeduct, 0);
+    const annualTaxable = Math.max(0, taxIncome - bh - deduct);
+    const annualTax = progressiveTax(annualTaxable, currentY, 12).tax;
+    const diff = Math.round(annualTax - withheld);
+    let callout;
+    if (Math.abs(diff) < 1000) callout = `<div class="callout even"><span>Thuế đã khấu trừ khớp số phải nộp</span><span>0</span></div>`;
+    else if (diff < 0) callout = `<div class="callout refund"><span>Ước tính được hoàn khi quyết toán</span><span>${fm(-diff)}</span></div>`;
+    else callout = `<div class="callout owe"><span>Ước tính phải nộp thêm khi quyết toán</span><span>${fm(diff)}</span></div>`;
 
+    const rows = [
+        { label: 'Số tháng có dữ liệu', val: list.length + ' / 12' },
+        { label: 'Tổng thu nhập (Gross)', val: fm(gross) },
+        { label: 'Tổng thu nhập chịu thuế', val: fm(taxIncome), cls: 'muted' },
+        { label: 'Tổng bảo hiểm bắt buộc', val: fm(bh), cls: 'muted' },
+        { label: 'Tổng giảm trừ gia cảnh', val: fm(deduct), cls: 'muted' },
+        { label: 'Thu nhập tính thuế cả năm', val: fm(annualTaxable), cls: 'taxable' },
+        { label: 'Thuế đã khấu trừ (cộng các tháng)', val: fm(withheld) },
+        { label: 'Thuế phải nộp tính theo năm', sub: 'Biểu thuế năm = biểu tháng × 12', val: fm(annualTax) },
+        { label: 'Tổng thực nhận (Net)', val: fm(net), cls: 'total' }
+    ];
+    const table = `<details class="more"><summary>Chi tiết từng tháng</summary><table class="mini-table">
+        <tr><th>Tháng</th><th>Gross</th><th>Thuế</th><th>Net</th></tr>
+        ${list.map(r => `<tr class="${r.m === currentM ? 'cur' : ''}"><td>T${r.m}</td><td>${fm(r.gross)}</td><td>${fm(r.tax)}</td><td>${fm(r.net)}</td></tr>`).join('')}
+        </table></details>`;
+    $('yearBox').innerHTML = rowsHtml(rows) + callout +
+        `<div class="setting-hint">Ước tính để tham khảo, chỉ tính các tháng có dữ liệu trong app. Số chính xác theo tờ khai quyết toán.</div>` + table;
+}
+
+// ================= Net → Gross =================
+function renderNetToGross() {
+    const box = $('ngResult');
+    const target = Number($('ngNet').value);
+    if (!lastParams || !target || target <= 0) { box.innerHTML = ''; return; }
+    const base = { ...lastParams, otData: {}, allowTax: 0, allowFree: 0, bonus: 0, text: '', unpaidDays: 0, otherDeduct: 0 };
+    const netOf = g => computeMonth(currentY, currentM, { ...base, baseSal: g }).net;
+    let lo = 0, hi = Math.max(target * 3, 1e7);
+    while (netOf(hi) < target && hi < 1e11) hi *= 2;
+    for (let i = 0; i < 60; i++) {
+        const mid = (lo + hi) / 2;
+        if (netOf(mid) < target) lo = mid; else hi = mid;
+    }
+    const g = Math.ceil(hi / 1000) * 1000;
+    const r = computeMonth(currentY, currentM, { ...base, baseSal: g });
+    box.innerHTML = rowsHtml([
+        { label: 'Lương Gross cần có', val: fm(g), cls: 'total' },
+        { label: 'Bảo hiểm (BHXH, BHYT, BHTN)', val: '−' + fm(r.bh), cls: 'neg' },
+        { label: 'Thuế TNCN', val: '−' + fm(r.tax), cls: 'neg' },
+        ...(r.union ? [{ label: 'Đoàn phí công đoàn', val: '−' + fm(r.union), cls: 'neg' }] : []),
+        { label: 'Thực nhận', val: fm(r.net), cls: 'pos' }
+    ]);
+}
+
+// ================= Phiếu lương =================
+function openSlip() {
+    if (!lastResult) return;
+    const r = lastResult;
+    $('slipMonth').textContent = `Tháng ${currentM}/${currentY}`;
+    $('slipEmail').textContent = $('accountEmail').textContent;
+    const extra = [
+        { label: 'Ngày công chuẩn', val: r.std, cls: 'muted' },
+        { label: 'Lương giờ', val: fm(r.hourly), cls: 'muted' },
+        ...(r.otHours ? [{ label: 'Giờ OT (x1.5 / x2.0 / x3.0)', val: `${r.s15} / ${r.s20} / ${r.s30}`, cls: 'muted' }] : [])
+    ];
+    $('slipBody').innerHTML = rowsHtml(extra) + rowsHtml(breakdownRows(r));
+    $('slipNet').textContent = fm(r.net) + ' VNĐ';
+    $('slipOverlay').style.display = 'flex';
+}
+function closeSlip() { $('slipOverlay').style.display = 'none'; }
+
+// ================= Xuất / nhập dữ liệu =================
+function downloadFile(name, content, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function exportJson() {
+    flushPersist();
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+    downloadFile(`jeams-salary-backup-${stamp}.json`, JSON.stringify(appCache, null, 2), 'application/json');
+}
+function exportCsv() {
+    flushPersist();
+    const list = yearResults(lastResult);
+    const head = ['Tháng', 'Lương cơ bản', 'Ngày nghỉ không lương', 'Giờ OT', 'Tiền OT', 'Phụ cấp', 'Thưởng', 'Gross', 'Bảo hiểm', 'Thu nhập tính thuế', 'Thuế TNCN', 'Khấu trừ khác', 'Net'];
+    const lines = [head.join(',')];
+    list.forEach(r => lines.push([
+        `${r.m}/${r.y}`, r.baseSal, r.unpaidDays, r.otHours, Math.round(r.otMoney), r.allowTax + r.allowFree, r.bonus,
+        Math.round(r.gross), Math.round(r.bh), Math.round(r.taxable), Math.round(r.tax), Math.round(r.union + r.otherDeduct), r.net
+    ].join(',')));
+    downloadFile(`jeams-salary-${currentY}.csv`, '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+}
+async function importJson(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (!userRoot) { alert('Chưa đồng bộ xong với máy chủ, thử lại sau.'); return; }
+    let obj;
+    try { obj = JSON.parse(await file.text()); } catch (e) { alert('File không phải JSON hợp lệ.'); return; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) { alert('File không đúng định dạng sao lưu.'); return; }
+    const valid = {};
+    Object.keys(obj).forEach(k => {
+        if (/^meta$|^[A-Za-z]+_\d{4}(_\d{1,2})?$/.test(k) && obj[k] !== null) valid[k] = obj[k];
+    });
+    const n = Object.keys(valid).length;
+    if (!n) { alert('Không tìm thấy dữ liệu lương trong file.'); return; }
+    if (!confirm(`Nhập ${n} mục từ file? Mục nào trùng tên sẽ bị ghi đè bằng dữ liệu trong file.`)) return;
+    flushPersist();
+    try {
+        await db.ref(userRoot).update(valid);
+        Object.assign(appCache, valid);
+        saveLocal();
+        renderAll();
+        alert(`Đã nhập ${n} mục.`);
+    } catch (e) {
+        alert('Nhập dữ liệu thất bại: ' + e.message);
+    }
+}
+
+// ================= Biểu đồ =================
+function updateCharts(cur, year) {
+    if (typeof Chart === 'undefined') return;
+    const byMonth = {};
+    year.forEach(r => { byMonth[r.m] = r; });
+    const yLabels = [], yNet = [], yOT = [];
     for (let i = 1; i <= 12; i++) {
         yLabels.push(`T${i}`);
-        const isCur = i === currentM;
-        const mNet = isCur ? curNet : (parseFloat(getCached(`net_${currentY}_${i}`)) || 0);
-        const mOTSum = isCur ? curOT : (parseFloat(getCached(`otTotal_${currentY}_${i}`)) || 0);
-        yNet.push(mNet / 1e6);
-        yOT.push(mOTSum);
-        totalYearNet += mNet;
-        totalYearOT += mOTSum;
+        const r = byMonth[i];
+        yNet.push(r ? r.net / 1e6 : null);
+        yOT.push(r ? r.otHours : 0);
     }
-
+    const totalNet = year.reduce((s, r) => s + r.net, 0);
+    const totalOT = year.reduce((s, r) => s + r.otHours, 0);
     $('yearSummary').innerHTML =
-        `<span>Net ${currentY}: <b>${f.format(totalYearNet)}</b></span><span>OT: <b>${totalYearOT}h</b></span>`;
+        `<span>Net ${currentY}: <b>${fm(totalNet)}</b></span><br><span>OT: <b>${totalOT}h</b></span>`;
 
     const commonOpts = { maintainAspectRatio: false, animation: { duration: 300 } };
+    const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#4f46e5';
 
     if (!charts.y) {
         charts.y = new Chart($('yChart'), {
@@ -1082,7 +1656,7 @@ function updateCharts(mOT, types, curNet, curOT) {
                 labels: yLabels,
                 datasets: [
                     { type: 'bar', label: 'OT (h)', data: yOT, backgroundColor: 'rgba(217,119,6,0.4)', yAxisID: 'yOT', barThickness: 14, borderRadius: 4 },
-                    { type: 'line', label: 'Net (Trđ)', data: yNet, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.1)', fill: true, tension: 0.4, yAxisID: 'yNet', pointRadius: 3, pointBackgroundColor: '#4f46e5' }
+                    { type: 'line', label: 'Net (Trđ)', data: yNet, borderColor: primary, backgroundColor: 'rgba(99,102,241,0.12)', fill: true, tension: 0.4, yAxisID: 'yNet', pointRadius: 3, pointBackgroundColor: primary, spanGaps: true }
                 ]
             },
             options: { ...commonOpts, plugins: { legend: { display: false } },
@@ -1099,12 +1673,13 @@ function updateCharts(mOT, types, curNet, curOT) {
         charts.y.update('none');
     }
 
+    const mOT = cur.perDay;
     const mLabels = Array.from({ length: mOT.length }, (_, i) => i + 1);
     if (!charts.m) {
         charts.m = new Chart($('mChart'), {
             type: 'line',
             data: { labels: mLabels, datasets: [{ data: mOT, borderColor: '#d97706', backgroundColor: 'rgba(217,119,6,0.15)', fill: true, tension: 0.4, pointRadius: 2, pointBackgroundColor: '#d97706' }] },
-            options: { ...commonOpts, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 9 } } }, y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 9 } } } } }
+            options: { ...commonOpts, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 9 } } }, y: { beginAtZero: true, ticks: { font: { size: 9 } } } } }
         });
     } else {
         charts.m.data.labels = mLabels;
@@ -1112,9 +1687,10 @@ function updateCharts(mOT, types, curNet, curOT) {
         charts.m.update('none');
     }
 
-    const typeData = [types.s15, types.s20, types.s30];
+    const typeData = [cur.s15, cur.s20, cur.s30];
     const hasData = typeData.some(v => v > 0);
-    const colors = hasData ? ['#4f46e5', '#d97706', '#dc2626'] : ['#e2e8f0', '#e2e8f0', '#e2e8f0'];
+    const empty = document.documentElement.dataset.theme === 'dark' ? '#2c3a52' : '#e2e8f0';
+    const colors = hasData ? [primary, '#d97706', '#dc2626'] : [empty, empty, empty];
     if (!charts.t) {
         charts.t = new Chart($('typeChart'), {
             type: 'doughnut',
@@ -1128,6 +1704,7 @@ function updateCharts(mOT, types, curNet, curOT) {
     }
 }
 
+applyTheme();
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
