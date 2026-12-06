@@ -502,14 +502,16 @@ let persistTimer = null;
 
 // ================= Firebase =================
 const firebaseConfig = {
-    apiKey: "AIzaSyBDW7gkWG6gOaCTQ78l71qCb0icnNkPCaw",
-    authDomain: "salary-sync-afbed.firebaseapp.com",
-    databaseURL: "https://salary-sync-afbed-default-rtdb.firebaseio.com",
-    projectId: "salary-sync-afbed",
-    storageBucket: "salary-sync-afbed.firebasestorage.app",
-    messagingSenderId: "202457000913",
-    appId: "1:202457000913:web:0db6ee217a7900d006cef0"
+    apiKey: "AIzaSyCr1k9mmkGHvRj0ChDfZ_decgKmi6T4PxY",
+    authDomain: "jeams-salary.firebaseapp.com",
+    databaseURL: "https://jeams-salary-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "jeams-salary",
+    storageBucket: "jeams-salary.firebasestorage.app",
+    messagingSenderId: "566512037388",
+    appId: "1:566512037388:web:b013676e9a0eecdb348829"
 };
+// Database của dự án cũ (salary-sync-afbed), chỉ dùng để chép dữ liệu sang lần đầu đăng nhập
+const LEGACY_DATA_URL = 'https://salary-sync-afbed-default-rtdb.firebaseio.com/app.json';
 const firebaseLoaded = typeof firebase !== 'undefined';
 if (firebaseLoaded) firebase.initializeApp(firebaseConfig);
 const auth = firebaseLoaded ? firebase.auth() : null;
@@ -648,8 +650,11 @@ if (!firebaseLoaded) {
 async function maybeMigrateLegacy() {
     if (Object.keys(appCache).length) return;
     let legacy;
-    try { legacy = await withTimeout(dbGet('app'), 8000); }
-    catch (e) { return; }   // đã khóa rule hoặc mất mạng: bỏ qua
+    try {
+        const res = await withTimeout(fetch(LEGACY_DATA_URL, { cache: 'no-store' }), 10000);
+        if (!res.ok) return;          // dự án cũ đã xóa/khóa: bỏ qua
+        legacy = await res.json();
+    } catch (e) { return; }           // mất mạng: bỏ qua
     if (!legacy || typeof legacy !== 'object' || !Object.keys(legacy).length) return;
     const n = Object.keys(legacy).length;
     if (!confirm(`Tìm thấy dữ liệu của phiên bản cũ (${n} mục). Chép vào tài khoản này?`)) return;

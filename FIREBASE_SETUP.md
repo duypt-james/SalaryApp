@@ -1,49 +1,12 @@
-# Cấu hình Firebase cho bản có đăng nhập
+# Firebase của app
 
-Từ bản này mỗi người đăng nhập bằng email + mật khẩu, dữ liệu lưu riêng ở
-`users/<uid>/app`. Bản cũ lưu chung ở nhánh `app/`, ai đăng nhập ẩn danh cũng đọc/ghi được.
+- Dự án: **`jeams-salary`** (Realtime Database ở Singapore, `asia-southeast1`).
+- Đăng nhập: **Email/Password** (Authentication → Sign-in method).
+- Mỗi tài khoản chỉ đọc/ghi được dữ liệu của chính mình ở `users/<uid>/app`.
 
-> `apiKey` trong mã nguồn không phải bí mật — thứ bảo vệ dữ liệu là **Security Rules** bên dưới.
+> `apiKey` trong `index.html` không phải bí mật — thứ bảo vệ dữ liệu là **Security Rules** bên dưới.
 
-## Bước 1 — Bật đăng nhập Email/Password
-
-Firebase Console → dự án `salary-sync-afbed` → **Authentication** → **Sign-in method**
-→ bật **Email/Password** (không cần bật "Email link").
-
-Có thể tắt luôn **Anonymous** — app không còn dùng.
-
-## Bước 2 — Rule tạm thời (để chép dữ liệu cũ)
-
-**Realtime Database** → **Rules**, dán rồi bấm **Publish**
-(thay `EMAIL_CUA_BAN` bằng email bạn sẽ dùng để đăng nhập, chữ thường):
-
-```json
-{
-  "rules": {
-    "users": {
-      "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
-      }
-    },
-    "app": {
-      ".read": "auth != null && auth.token.email === 'EMAIL_CUA_BAN'",
-      ".write": false
-    }
-  }
-}
-```
-
-## Bước 3 — Đăng nhập và chép dữ liệu cũ
-
-Mở app → **Tạo tài khoản mới** bằng đúng email ở bước 2. Vì tài khoản còn trống,
-app sẽ hỏi *"Tìm thấy dữ liệu của phiên bản cũ… Chép vào tài khoản này?"* → chọn **OK**.
-Kiểm tra các tháng cũ đã hiện đủ.
-
-## Bước 4 — Rule chính thức
-
-Sau khi chép xong: xóa nhánh `app` trong tab **Data** (bấm vào `app` → biểu tượng thùng rác),
-rồi thay Rules bằng:
+## Security Rules (Realtime Database → Rules)
 
 ```json
 {
@@ -60,8 +23,18 @@ rồi thay Rules bằng:
 
 Mọi đường dẫn khác mặc định bị chặn.
 
-## Lưu ý
+## Chuyển dữ liệu từ dự án cũ (`salary-sync-afbed`)
 
-- `migrate.html` (chuyển dữ liệu localStorage cũ lên `app/`) sẽ không chạy được nữa sau bước 4.
-  Nếu còn thiết bị nào giữ dữ liệu localStorage chưa chuyển, chạy nó **trước** bước 2.
-- Trên mỗi thiết bị (điện thoại, máy tính) đăng nhập cùng một tài khoản là dữ liệu đồng bộ.
+Lần đầu đăng nhập, nếu tài khoản còn trống, app đọc dữ liệu cũ từ
+`LEGACY_DATA_URL` (database cũ, đang đọc công khai) và hỏi có chép vào tài khoản không.
+
+Sau khi đã chép xong và kiểm tra đủ dữ liệu:
+
+1. Xóa dự án cũ `salary-sync-afbed` (Project settings → Delete project) bằng tài khoản đang sở hữu nó.
+   Việc này cũng chấm dứt việc dữ liệu cũ bị đọc công khai.
+2. Xóa hằng `LEGACY_DATA_URL` và hàm `maybeMigrateLegacy` trong `index.html`.
+
+## Đăng nhập trên thiết bị
+
+Mở app → lần đầu bấm **Tạo tài khoản mới**, các thiết bị sau bấm **Đăng nhập**
+bằng cùng email/mật khẩu. Quên mật khẩu: nhập email → **Quên mật khẩu?**.
