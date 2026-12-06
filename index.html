@@ -6,6 +6,7 @@
     <title>JEAMS - Quản lý Công & Lương</title>
     <meta name="theme-color" content="#4f46e5">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Salary">
     <meta name="description" content="Ứng dụng thống kê và tính công lương">
@@ -279,11 +280,41 @@
         .login-msg { font-size: 12px; color: var(--danger); min-height: 16px; text-align: center; }
         .login-msg.ok { color: var(--success); }
 
+        /* ===== Bố cục co giãn theo màn hình ===== */
+        .header-inner, .layout { width: 100%; margin: 0 auto; }
+        .cols { display: block; }
+        .col { min-width: 0; }
         @media (min-width: 768px) {
-            body { max-width: 600px; margin: 0 auto; }
-            .app-header { left: 50%; transform: translateX(-50%); max-width: 600px; }
+            .header-inner, .layout { max-width: 820px; }
             .summary-grid { grid-template-columns: repeat(4, 1fr); }
+            .section { padding: 0 16px; }
         }
+        @media (min-width: 1100px) {
+            body { padding-top: calc(70px + var(--safe-top)); }
+            .header-inner, .layout { max-width: 1400px; }
+            .header-inner { display: flex; align-items: center; gap: 16px; }
+            .header-inner .header-top { margin-bottom: 0; flex: 1; justify-content: flex-start; gap: 24px; }
+            .header-inner .header-net { min-width: 340px; }
+            .app-title { font-size: 16px; }
+            .section { padding: 0 20px; }
+            .cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; align-items: start; }
+            .cols .section { padding: 0 10px; }
+            .cols .col:first-child .section { padding-left: 20px; }
+            .cols .col:last-child .section { padding-right: 20px; }
+            .chart-box { height: 240px; }
+            td { min-width: 38px; height: 40px; }
+            .summary-value { font-size: 22px; }
+        }
+        .install-btn {
+            border: none; border-radius: 8px; padding: 0 10px; height: 30px; font-size: 12px; font-weight: 700;
+            background: rgba(255,255,255,0.22); color: white; cursor: pointer; display: none; white-space: nowrap;
+        }
+        .install-btn:active { transform: scale(0.95); }
+        #installOverlay { position: fixed; inset: 0; z-index: 950; background: rgba(15,23,42,0.55); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+        .install-card { width: 100%; max-width: 420px; background: var(--card); border-radius: var(--radius); padding: 20px 18px calc(18px + var(--safe-bottom)); box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+        .install-card h3 { font-size: 16px; margin-bottom: 10px; color: var(--primary); }
+        .install-card ol { padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--text); }
+        .install-card p { font-size: 12px; color: var(--text2); margin-top: 8px; line-height: 1.5; }
 
         .fade-in { animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -387,8 +418,10 @@
 <body>
 
 <div class="app-header">
+  <div class="header-inner">
     <div class="header-top">
         <div class="app-title">JEAMS Salary</div>
+        <button type="button" class="install-btn" id="installBtn" onclick="installApp()">&#11015; Cài app</button>
         <div class="header-nav">
             <button class="nav-btn" onclick="changeMonth(-1)" aria-label="Tháng trước">&#8249;</button>
             <span class="nav-label" id="navLabel" onclick="goToday()" title="Về tháng hiện tại"></span>
@@ -399,7 +432,10 @@
         <span class="header-net-label">Thực nhận tháng</span>
         <span class="header-net-val" id="headerNet">0 VNĐ</span>
     </div>
+  </div>
 </div>
+
+<main class="layout">
 
 <div class="section">
     <div class="summary-grid">
@@ -445,6 +481,8 @@
     <div class="setting-hint" id="quickHint" style="display:none">Nhập nhanh: chạm vào ô để đổi số giờ 2 → 3 → 4 → 8 → trống.</div>
 </div>
 
+<div class="cols">
+  <div class="col">
 <div class="section">
     <div class="chart-card">
         <div class="chart-header">
@@ -478,6 +516,8 @@
     </div>
 </div>
 
+  </div>
+  <div class="col">
 <div class="section">
     <div class="tax-card">
         <div class="tax-card-header">Chi tiết lương & thuế TNCN</div>
@@ -515,6 +555,9 @@
             <div id="ngResult"></div>
         </div>
     </div>
+</div>
+
+  </div>
 </div>
 
 <div class="section">
@@ -652,7 +695,18 @@
     </div>
 </div>
 
+</main>
+
 <div id="syncBadge" class="sync-badge"></div>
+
+<div id="installOverlay" onclick="if (event.target === this) this.style.display='none'">
+    <div class="install-card">
+        <h3>Cài JEAMS Salary lên màn hình chính</h3>
+        <ol id="installSteps"></ol>
+        <p>Sau khi cài, mở app từ biểu tượng trên màn hình chính: app chạy toàn màn hình, không còn thanh địa chỉ trình duyệt.</p>
+        <button type="button" class="login-btn" style="width:100%;margin-top:14px" onclick="$('installOverlay').style.display='none'">Đã hiểu</button>
+    </div>
+</div>
 
 <div id="slipOverlay" onclick="if (event.target === this) closeSlip()">
     <div class="slip">
@@ -1703,6 +1757,38 @@ function updateCharts(cur, year) {
         charts.t.update('none');
     }
 }
+
+// ================= Cài app (PWA) để chạy toàn màn hình =================
+let installPromptEvent = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function updateInstallBtn() {
+    $('installBtn').style.display = !isStandalone() && (installPromptEvent || isIOS()) ? 'inline-block' : 'none';
+}
+window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();               // tự hiện nút của app thay cho thanh gợi ý mặc định
+    installPromptEvent = e;
+    updateInstallBtn();
+});
+window.addEventListener('appinstalled', () => { installPromptEvent = null; updateInstallBtn(); });
+async function installApp() {
+    if (installPromptEvent) {
+        installPromptEvent.prompt();
+        await installPromptEvent.userChoice.catch(() => {});
+        installPromptEvent = null;
+        updateInstallBtn();
+        return;
+    }
+    const inSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+    $('installSteps').innerHTML = inSafari
+        ? '<li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới của Safari.</li>' +
+          '<li>Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen).</li>' +
+          '<li>Bấm <b>Thêm</b>, rồi mở app từ biểu tượng <b>Salary</b> trên màn hình chính.</li>'
+        : '<li>Mở trang này bằng <b>Safari</b> (trên iPhone chỉ Safari cài được app lên màn hình chính).</li>' +
+          '<li>Bấm <b>Chia sẻ</b> → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li>';
+    $('installOverlay').style.display = 'flex';
+}
+updateInstallBtn();
 
 applyTheme();
 if ('serviceWorker' in navigator) {

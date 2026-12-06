@@ -1,9 +1,12 @@
 {
+  "id": "./index.html",
   "name": "JEAMS - Quản lý Công & Lương",
   "short_name": "Salary",
   "description": "Ứng dụng thống kê và tính công lương",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#f1f5f9",
   "theme_color": "#4f46e5",
