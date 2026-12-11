@@ -604,6 +604,13 @@
                 <input type="number" class="setting-input" id="allowFree" oninput="onEdit()">
             </div>
             <div class="setting-row">
+                <span class="setting-label">Thuế trên tiền OT <span class="carry">&#8635;</span><br><small>Theo luật, phần OT trả cao hơn lương giờ được miễn thuế</small></span>
+                <select class="setting-select" id="otTaxMode" onchange="onEdit()">
+                    <option value="all">Tính thuế toàn bộ OT</option>
+                    <option value="exempt">Miễn phần vượt lương giờ</option>
+                </select>
+            </div>
+            <div class="setting-row">
                 <span class="setting-label">Đoàn phí công đoàn (%) <span class="carry">&#8635;</span><br><small>Trên lương đóng BHXH, tối đa 10% lương cơ sở</small></span>
                 <input type="number" class="setting-input" id="unionPct" step="0.1" oninput="onEdit()">
             </div>
@@ -1172,6 +1179,7 @@ const FIELDS = {
     unpaidDays:   { def: 0 },
     allowTax:     { def: 0, carry: true },
     allowFree:    { def: 0, carry: true },
+    otTaxMode:    { def: 'all', carry: true, str: true },
     unionPct:     { def: 0, carry: true },
     otherDeduct:  { def: 0 },
     deductSelf:   { def: 11000000, carry: true },
@@ -1264,7 +1272,8 @@ function computeMonth(y, m, p) {
     const otHours = s15 + s20 + s30;
     const otMoney = (s15 * 1.5 + s20 * 2 + s30 * 3) * hourly;
     // Phần tiền OT trả cao hơn lương giờ bình thường được miễn thuế TNCN
-    const otExempt = (s15 * 0.5 + s20 * 1 + s30 * 2) * hourly;
+    // trừ khi chọn tính thuế trên toàn bộ tiền OT (nhiều công ty khấu trừ như vậy hằng tháng)
+    const otExempt = p.otTaxMode === 'exempt' ? (s15 * 0.5 + s20 * 1 + s30 * 2) * hourly : 0;
 
     const unpaidDays = Math.min(Math.max(0, p.unpaidDays || 0), std);
     const unpaid = unpaidDays * daily;
@@ -1301,7 +1310,7 @@ function breakdownRows(r) {
     const rows = [];
     rows.push({ label: 'Lương cơ bản', val: fm(r.baseSal) });
     if (r.unpaid > 0) rows.push({ label: `Nghỉ không lương (${r.unpaidDays} ngày)`, val: '−' + fm(r.unpaid), cls: 'neg' });
-    if (r.otHours > 0) rows.push({ label: `Tiền OT (${r.otHours}h)`, sub: `Trong đó miễn thuế: ${fm(r.otExempt)}`, val: fm(r.otMoney) });
+    if (r.otHours > 0) rows.push({ label: `Tiền OT (${r.otHours}h)`, sub: r.otExempt ? `Trong đó miễn thuế: ${fm(r.otExempt)}` : 'Tính thuế trên toàn bộ tiền OT', val: fm(r.otMoney) });
     if (r.allowTax) rows.push({ label: 'Phụ cấp chịu thuế', val: fm(r.allowTax) });
     if (r.allowFree) rows.push({ label: 'Phụ cấp không chịu thuế', val: fm(r.allowFree) });
     if (r.bonus) rows.push({ label: r.bonusText || 'Thưởng', val: '+' + fm(r.bonus), cls: 'pos' });
@@ -1309,7 +1318,7 @@ function breakdownRows(r) {
     const capped = r.insured > r.capSI ? ' · đã chạm trần' : '';
     rows.push({ label: 'BHXH + BHYT (9.5%)' + capped, sub: r.noInsurance ? 'Nghỉ không lương ≥ 14 ngày: không đóng' : '', val: '−' + fm(r.bhxh), cls: 'neg' });
     rows.push({ label: 'BHTN (1%)' + (r.insured > r.capUI ? ' · đã chạm trần' : ''), val: '−' + fm(r.bhtn), cls: 'neg' });
-    rows.push({ label: 'Thu nhập chịu thuế', sub: 'Gross trừ OT miễn thuế và phụ cấp không chịu thuế', val: fm(r.taxIncome), cls: 'muted' });
+    rows.push({ label: 'Thu nhập chịu thuế', sub: r.otExempt ? 'Gross trừ OT miễn thuế và phụ cấp không chịu thuế' : 'Gross trừ phụ cấp không chịu thuế', val: fm(r.taxIncome), cls: 'muted' });
     rows.push({ label: 'Giảm trừ bản thân', val: fm(r.deductSelf), cls: 'muted' });
     rows.push({ label: `Giảm trừ người phụ thuộc (${r.npt} × ${fm(r.deductFamily)})`, val: fm(r.famDeduct), cls: 'muted' });
     rows.push({ label: 'Thu nhập tính thuế', val: fm(r.taxable), cls: 'taxable' });
